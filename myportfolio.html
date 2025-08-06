@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+   <link rel="stylesheet" href="style.css">
+
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">MyPortfolio</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        <button id="themeToggle" class="theme-btn">🌙</button>
+    </nav>
+
+    <!-- Home Section -->
+    <header id="home" class="home-section fade-in">
+        <img src="img/portfolio.jpeg" alt="My Photo" class="profile-pic">
+        <h1>Hi, I'm <span>MURUGAPANDI.S</span></h1>
+        <p>Web Developer | Java Programmer | Student</p>
+        <div class="btn-container">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+    <a href="resume_murugapandi.pdf" download class="btn">📄 Download Resume</a>
+
+
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="scroll-animate">
+        <h2>About Me</h2>
+        <p>Hello! I am a Computer Science student passionate about coding, web development, and technology. This is my personal portfolio to showcase my skills and projects.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="scroll-animate">
+        <h2>Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="hotel.jpg" alt="Hotel Management">
+                <h3>Hotel Management System</h3>
+                <p>Java + MySQL based project for managing hotel bookings.</p>
+            </div>
+            <div class="project-card">
+                <img src="marketing.jpg" alt="Marketing Website">
+                <h3>Marketing Website</h3>
+                <p>HTML, CSS, and JavaScript based marketing site.</p>
+            </div>
+            <div class="project-card">
+                <img src="ecommerce.jpg" alt="E-Commerce">
+                <h3>E-Commerce Store</h3>
+                <p>Online store using HTML, CSS, JS, and LocalStorage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="scroll-animate">
+        <h2>Skills</h2>
+        <p>Java, HTML, CSS, JavaScript, MySQL, JSP, Servlets</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="scroll-animate">
+        <h2>Contact</h2>
+        <p>Email: yourname@email.com</p>
+        <p>Phone: +91 XXXXX XXXXX</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Your Name. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        // Scroll Animation
+        const scrollElements = document.querySelectorAll(".scroll-animate");
+        const elementInView = (el, offset = 100) => el.getBoundingClientRect().top <= (window.innerHeight - offset);
+        const displayScrollElement = (el) => el.classList.add("visible");
+        const hideScrollElement = (el) => el.classList.remove("visible");
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => elementInView(el, 150) ? displayScrollElement(el) : hideScrollElement(el));
+        };
+        window.addEventListener("scroll", handleScrollAnimation);
+
+        // Dark / Light Mode Toggle
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+            themeToggle.textContent = document.body.classList.contains("light-mode") ? "🌞" : "🌙";
+        });
+    </script>
+
+</body>
+</html>
